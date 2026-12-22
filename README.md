@@ -1,152 +1,212 @@
 # Mission Control
 
-Five tools for running IT product ownership in an engineering organization (PLM, CAD data,
-engineering change, engineering BOMs and the SAP integration), built on one way of working:
+I’m **LaVon Rutledge**. I built Mission Control to help teams decide which engineering software problems to tackle first. When someone says an engineering change takes too long, I want to see where it stalls, how often it happens, and what could prevent the next delay.
 
-> **Code computes. The AI drafts and explains, and code checks everything it cites. A person
-> decides. Everything is audited.**
+Each of the five apps runs on its own. Together, they let a product owner trace a request back to an interview, a change record, a support ticket, or an application decision. Code calculates scores and deadlines. AI helps organize evidence and draft recommendations. People review the proposed changes.
 
-Each tool takes one problem end to end and sits on top of the systems of record (PLM, Jira,
-ServiceNow, SAP) rather than replacing them. Together they follow one problem from what
-stakeholders say, through the data that explains it, to the backlog and a cited leadership
-update. Built by LaVon Rutledge.
+[What works](#what-works) · [Current limits and planned work](#current-limits-and-planned-work) · [How the apps connect](#how-the-apps-connect) · [Run locally](#running-the-suite)
 
-## Watch the demo (4:50)
+## Watch the demo
 
-[![Highlights: ranked problems, why engineering changes come back, renewals at risk, one backlog, and built-in help](media/highlights.webp)](media/mission-control-suite-demo.mp4)
+The walkthrough starts with eight fictional interviews. A recurring complaint about slow engineering changes leads to a review of returned change orders and a proposed fix in Backlog Pilot’s inbox.
 
-*Highlights (34 seconds).* [**Watch the full demo**](media/mission-control-suite-demo.mp4)
-(4:50, captions on screen; [captions file](media/mission-control-suite-demo.vtt)). It runs
-entirely offline on fictional data, from recorded AI output.
+[![Mission Control highlights showing ranked problems, returned changes, license renewals, and the shared inbox](media/highlights.webp)](media/mission-control-suite-demo.mp4)
 
-## The apps
+[**Full demo (4:50)**](media/mission-control-suite-demo.mp4) · [Smaller video](media/mission-control-suite-demo-web.mp4) · [Captions](media/mission-control-suite-demo.vtt) · [Screenshots](#a-tour)
 
-| App | What it does | Repo |
-| --- | --- | --- |
-| **Leadership Pilot** | Turns listening-tour interviews into a ranked, cited problem list and a 30-60-90 readout; computes product status by rule and drafts the weekly leadership update, checking every sentence before it can be sent. | [leadership-pilot](https://github.com/aenealabs/leadership-pilot) |
-| **PLM Insight** | Finds data problems in a PLM export (duplicate parts, missing export classification, BOM errors) and shows where engineering changes wait and why they come back. | [plm-insight](https://github.com/aenealabs/plm-insight) |
-| **Support Pilot** | Answers engineers' questions only from the knowledge base, with every step quoted, and turns recurring tickets into problems to fix and articles to write. | [support-pilot](https://github.com/aenealabs/support-pilot) |
-| **App Portfolio** | Proposes invest, tolerate, migrate, or eliminate for each engineering app; reads contracts so no renewal notice is missed; counts legacy apps' users from Active Directory, read-only. | [app-portfolio](https://github.com/aenealabs/app-portfolio) |
-| **Backlog Pilot** | The hub: turns requests (typed in, or sent from the other apps) into epics and stories traced to the stakeholder's words, WSJF-prioritized and planned onto a capacity-based roadmap. | [backlog-pilot](https://github.com/aenealabs/backlog-pilot) |
+**How the demo works** — All five apps run locally on fictional data. They calculate results, check sources, and exchange requests. AI responses come from recordings. The demo uses a mock tracker, a fictional directory, and simulated message delivery. With those settings, no changes reach external systems.
 
-The app menu, the Help pages, and the shared look come from one package,
-[mission-control-common](https://github.com/aenealabs/mission-control-common).
+## What works
 
-## A tour
+This repository holds the tour, documentation, and recording scripts. Each app name links to its source code and setup instructions.
 
-### Leadership Pilot
-
-| | |
+| App | What you can do |
 | --- | --- |
-| ![Ranked problems from the listening tour](docs/screenshots/leadership-synthesis.png) | ![Status computed by rules, with early warnings](docs/screenshots/leadership-status.png) |
-| **Ranked problems.** The AI groups interview pain points into themes; code counts who raised what and computes the ranking. | **Status by rule.** Red, amber, and green come from rules over the roadmap, RAID log, and budget, never from the AI; each warning shows its numbered facts. |
-| ![Weekly update with every sentence checked](docs/screenshots/leadership-update.png) | |
-| **Weekly update.** Every sentence cites facts and uses only numbers found in them; a flagged sentence blocks approval. | |
+| [**Leadership Pilot**](https://github.com/aenealabs/leadership-pilot) | Rank problems from interviews, trace them to quotes, and plan the first 90 days. Combine roadmap, risk, and budget data to flag problems and review a weekly update with citations. |
+| [**PLM Insight**](https://github.com/aenealabs/plm-insight) | Check parts and bills of materials in product lifecycle management (PLM) exports for duplicates and missing data. Measure where engineering changes wait and review why approvers send them back. |
+| [**Support Pilot**](https://github.com/aenealabs/support-pilot) | Check answers against quoted articles, group recurring tickets, and find gaps in the knowledge base. Review proposed causes and publish approved articles locally. |
+| [**App Portfolio**](https://github.com/aenealabs/app-portfolio) | Compare overlapping applications and decide which to keep, migrate, or retire. Check quoted contract terms, identify unused seats, and calculate renewal notice deadlines. |
+| [**Backlog Pilot**](https://github.com/aenealabs/backlog-pilot) | Draft epics, features, and stories from a request. Check quotes and possible duplicates, rank features by Weighted Shortest Job First (WSJF), and plan approved work against quarterly capacity. |
 
-### PLM Insight
+## Current limits and planned work
 
-| | |
-| --- | --- |
-| ![Why engineering changes are sent back](docs/screenshots/plm-ecos.png) | ![A duplicate merge that would change an export classification](docs/screenshots/plm-duplicate.png) |
-| **Why ECOs come back.** The AI groups return comments into causes; code checks every cited ECO and quote and does the counting. | **Duplicate parts.** Rules find them; when a merge would change an export classification, only Trade Compliance can approve it. |
+**Offline AI covers recorded examples.** You can use the supplied scenarios without an AI account. AI tasks with new inputs require a matching recording or a configured provider such as Claude. Receiving a request in the inbox and generating a draft from it are separate steps.
 
-### Support Pilot
-
-| | |
-| --- | --- |
-| ![Recurring problems and knowledge gaps](docs/screenshots/support-problems.png) | ![A problem's likely root cause, every quote checked](docs/screenshots/support-problem.png) |
-| **Recurring problems.** About 1,900 tickets grouped into problems without AI, with trends and the gaps no article covers. | **Likely root cause.** Every ticket id and quote the AI cites is checked. |
-| ![An answer quoted from the knowledge base](docs/screenshots/support-ask.png) | |
-| **Ask.** Answers only from the knowledge base, each step quoted; when the articles do not cover it, no answer rather than a guess. | |
-
-### App Portfolio
-
-| | |
-| --- | --- |
-| ![Every engineering app on business fit and technical fit](docs/screenshots/portfolio-2x2.png) | ![Renewal notice deadlines from checked contract terms](docs/screenshots/portfolio-licenses.png) |
-| **The portfolio.** A TIME proposal for each app by rule; ringed apps duplicate the PLM platform. | **Renewals.** Notice deadlines from contract terms the AI read and code checked, word for word. |
-| ![PartFinder: rules propose Eliminate](docs/screenshots/portfolio-app.png) | ![Legacy apps' access groups read over LDAP](docs/screenshots/portfolio-directory.png) |
-| **A decision.** The rules propose; an approver decides, and overriding needs a reason. | **Legacy apps.** Access groups read from Active Directory, read-only; only counts are stored. |
-
-### Backlog Pilot
-
-| | |
-| --- | --- |
-| ![A drafted backlog with stories traced to the stakeholder's words](docs/screenshots/backlog-review.png) | ![The inbox, with work from four apps](docs/screenshots/backlog-inbox.png) |
-| **Review.** Stories traced to the stakeholder's words, quality-checked, and scored; nothing reaches the backlog until a person approves. | **One inbox.** Work arrives from the other apps with its evidence and a link back. |
-| ![Roadmap computed from WSJF and capacity](docs/screenshots/backlog-roadmap.png) | |
-| **Roadmap.** Computed from WSJF and quarterly capacity; every move is logged with its cause. | |
-
-### Across the suite
-
-| | |
-| --- | --- |
-| ![The Mission Control app menu](docs/screenshots/suite-menu.png) | ![A rules reference generated from the code](docs/screenshots/help-reference.png) |
-| **One suite.** The app name opens a menu of every app. | **Built-in help.** Every screen has help, and the rules reference is generated from the code that runs the rules. |
-| ![Dark theme](docs/screenshots/dark-portfolio.png) | |
-| **Light and dark**, in Brightlayer UI styling, on desktop and phone. | |
+- **Leadership Pilot** replays a weekly update for the original sample data. Outlook, Teams, and Slack delivery is simulated by default. Sending an approved update requires [live delivery settings](https://github.com/aenealabs/leadership-pilot#what-m3-adds).
+- **PLM Insight** exports approved corrections as CSV for a steward to apply. It does not write directly to PLM. A read-only summary of data quality and change cycle time for Leadership Pilot is [planned](https://github.com/aenealabs/plm-insight#roadmap).
+- **Support Pilot** groups imported tickets without a live service desk connection. When articles cannot support an answer, it prepares text for the user to file a ticket. The [next milestone](https://github.com/aenealabs/support-pilot#roadmap) focuses on refining the existing workflows.
+- **App Portfolio** can read Active Directory group counts when configured. A domain sign-in alone cannot establish whether someone used a particular app. [Planned work](https://github.com/aenealabs/app-portfolio#roadmap) includes AI explanations for individual application decisions and a vendor risk view.
+- **Backlog Pilot** can push approved items to Jira or Azure DevOps when configured. Tests for both trackers, Claude on Microsoft Foundry, and Entra ID sign-in use simulated responses. [Live validation is pending](https://github.com/aenealabs/backlog-pilot#enterprise-deployment).
 
 ## How the apps connect
 
 ```mermaid
 flowchart LR
-    LP[Leadership Pilot] -- problems from interviews, proposed personas --> BP
-    PI[PLM Insight] -- data and ECO problems --> BP
-    SP[Support Pilot] -- recurring problems --> BP
-    AP[App Portfolio] -- retirement work --> BP
-    BP[Backlog Pilot<br/>inbox, backlog, roadmap] -- roadmap, read-only --> LP
+    L[Leadership Pilot] -->|Interview findings| I[Backlog Pilot inbox]
+    P[PLM Insight] -->|Prevention requests| I
+    S[Support Pilot] -->|Recurring problems| I
+    A[App Portfolio] -->|Migration or retirement work| I
+    I -->|Product owner drafts and reviews| D[Draft backlog]
+    D -->|Human approval| B[Backlog and roadmap]
+    B -->|Read-only roadmap| L
 ```
 
-Every hand-off goes to Backlog Pilot's inbox, where a person drafts from it; nothing enters
-the backlog directly. Each item keeps a link back to where it came from. The apps are
-separate deployments, connected by two settings that are the same everywhere: the list of
-apps (`MISSION_CONTROL_APPS`) and a shared suite token.
+Each inbox item includes a link to its source. A product owner can dismiss a request or draft work for approval. Only approved work can reach the configured tracker. Leadership Pilot can also propose personas for separate review in Backlog Pilot’s persona library.
 
-## The same rules in every app
-
-- **Code computes.** Scores, counts, dates, thresholds, and statuses come from rules that are
-  shown next to the result and documented from the code.
-- **The AI is checked.** Every quote, cited record, and number it uses is checked by code;
-  what fails is flagged and never silently used. When the sources do not cover a question,
-  it says so.
-- **People decide.** Overriding a proposed score, rating, placement, or fix, rejecting a
-  draft, or dropping anything the AI drafted needs a reason. Rewording a draft keeps the AI's
-  original beside it.
-- **Everything is audited**, including every refused attempt and failed sign-in, with
-  full-text search.
-- **Starts small.** The apps read exports and APIs and write nothing to systems of record.
-  Every app runs offline on fictional data from recorded AI output, and live with the Claude
-  API or Claude on Microsoft Foundry, with single sign-on through Microsoft Entra ID.
+**Verified locally** — All four source apps sent items to Backlog Pilot’s inbox. Each link opened its source page. Leadership Pilot retrieved the roadmap and submitted a new persona for review. All four bundled Backlog Pilot scenarios produced drafts. These checks used no live enterprise services.
 
 ## Running the suite
 
-Each app runs on its own; see its README. To run them together, start each with the same
-`MISSION_CONTROL_APPS` and suite token, for example:
+Start with one app. For example, to try Backlog Pilot on macOS or Linux with Python 3.12 and Git, run these commands in a terminal.
 
 ```bash
+git clone https://github.com/aenealabs/backlog-pilot.git
+cd backlog-pilot
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -e ".[dev]"
+cp .env.example .env
+.venv/bin/python -m backlog_pilot.app
+```
+
+Open [Backlog Pilot locally](http://127.0.0.1:8000), select **ECO approvals are too slow**, and choose **Draft backlog**. Use the scenario as written to match its recorded response.
+
+<details>
+<summary><strong>Connect all five apps locally</strong></summary>
+
+Follow each app’s setup instructions and run each in a separate terminal. The [shared package](https://github.com/aenealabs/mission-control-common) supplies the menu, Help pages, and styling.
+
+**Navigation.** Set the same `MISSION_CONTROL_APPS` value in each app’s local `.env` file. This adds menu links.
+
+```dotenv
 MISSION_CONTROL_APPS="Backlog Pilot=http://127.0.0.1:8000, Leadership Pilot=http://127.0.0.1:8010, PLM Insight=http://127.0.0.1:8020, Support Pilot=http://127.0.0.1:8030, App Portfolio=http://127.0.0.1:8040"
 ```
 
+**Data exchange.** Set the token variables below to the same private value in their respective local environments. Keep the value out of version control. The four sending apps also need Backlog Pilot’s address.
+
+| App | Local port | Token variable | Connection setting |
+| --- | --- | --- | --- |
+| Backlog Pilot | 8000 | `BP_SUITE_TOKEN` | `BP_LEADERSHIP_URL=http://127.0.0.1:8010` for links back to Leadership Pilot |
+| Leadership Pilot | 8010 | `LP_SUITE_TOKEN` | `LP_BACKLOG_URL=http://127.0.0.1:8000` |
+| PLM Insight | 8020 | `PI_SUITE_TOKEN` | `PI_BACKLOG_URL=http://127.0.0.1:8000` |
+| Support Pilot | 8030 | `SP_SUITE_TOKEN` | `SP_BACKLOG_URL=http://127.0.0.1:8000` |
+| App Portfolio | 8040 | `AP_SUITE_TOKEN` | `AP_BACKLOG_URL=http://127.0.0.1:8000` |
+
+Set each sender’s `*_PUBLIC_URL` to its own address if you change the ports. Restart the apps after changing the settings. To check the connection, send a recurring problem from Support Pilot and look for it in Backlog Pilot’s inbox.
+
+</details>
+
+## A tour
+
+<details>
+<summary><strong>Leadership Pilot</strong> · 3 screenshots</summary>
+
+![Interview themes ranked by stakeholder feedback](docs/screenshots/leadership-synthesis.png)
+
+*Interview themes ranked by stakeholder feedback.*
+
+![Product status and the rules behind each warning](docs/screenshots/leadership-status.png)
+
+*Product status and the rules behind each warning.*
+
+![Weekly update with citations for review](docs/screenshots/leadership-update.png)
+
+*Weekly update with citations for review.*
+
+</details>
+
+<details>
+<summary><strong>PLM Insight</strong> · 2 screenshots</summary>
+
+![Reasons approvers returned engineering changes](docs/screenshots/plm-ecos.png)
+
+*Reasons approvers returned engineering changes.*
+
+![Duplicate parts with conflicting export classifications routed to Trade Compliance](docs/screenshots/plm-duplicate.png)
+
+*Duplicate parts with conflicting export classifications routed to Trade Compliance.*
+
+</details>
+
+<details>
+<summary><strong>Support Pilot</strong> · 3 screenshots</summary>
+
+![Recurring ticket groups and gaps in the knowledge base](docs/screenshots/support-problems.png)
+
+*Recurring ticket groups and gaps in the knowledge base.*
+
+![Proposed cause with supporting ticket quotes](docs/screenshots/support-problem.png)
+
+*Proposed cause with supporting ticket quotes.*
+
+![Answer with citations to knowledge base articles](docs/screenshots/support-ask.png)
+
+*Answer with citations to knowledge base articles.*
+
+</details>
+
+<details>
+<summary><strong>App Portfolio</strong> · 4 screenshots</summary>
+
+![Business and technical fit across the application inventory](docs/screenshots/portfolio-2x2.png)
+
+*Business and technical fit across the application inventory.*
+
+![Renewal notice deadlines from checked contract terms](docs/screenshots/portfolio-licenses.png)
+
+*Renewal notice deadlines from checked contract terms.*
+
+![Review of a proposal to retire PartFinder](docs/screenshots/portfolio-app.png)
+
+*Review of a proposal to retire PartFinder.*
+
+![Access group counts from the fictional directory](docs/screenshots/portfolio-directory.png)
+
+*Access group counts from the fictional directory.*
+
+</details>
+
+<details>
+<summary><strong>Backlog Pilot</strong> · 3 screenshots</summary>
+
+![Incoming requests from all four source apps](docs/screenshots/backlog-inbox.png)
+
+*Incoming requests from all four source apps.*
+
+![Draft stories linked to the original request](docs/screenshots/backlog-review.png)
+
+*Draft stories linked to the original request.*
+
+![Quarterly roadmap based on priority and available capacity](docs/screenshots/backlog-roadmap.png)
+
+*Quarterly roadmap based on priority and available capacity.*
+
+</details>
+
+<details>
+<summary><strong>Across the suite</strong> · 3 screenshots</summary>
+
+![Navigation between the five apps](docs/screenshots/suite-menu.png)
+
+*Navigation between the five apps.*
+
+![Help page with rules drawn from the code](docs/screenshots/help-reference.png)
+
+*Help page with rules drawn from the code.*
+
+![Portfolio view in the dark theme](docs/screenshots/dark-portfolio.png)
+
+*Portfolio view in the dark theme.*
+
+</details>
+
 ## Screenshots and video
 
-Both are generated from fresh copies of all five apps in offline demo mode, with the
-repositories checked out side by side (`~/mission-control-suite/<repo>`):
+The [capture script](scripts/capture_screenshots.py) and [suite recorder](scripts/record_mission_control_suite.py) expect the five app repositories side by side under `~/mission-control-suite/`, each with its own `.venv`. The recorder uses the [Backlog Pilot video helpers](https://github.com/aenealabs/backlog-pilot/blob/main/scripts/record_demo_video.py).
 
-```bash
-~/mission-control-suite/backlog-pilot/.venv/bin/python scripts/capture_screenshots.py          # docs/screenshots
-~/mission-control-suite/backlog-pilot/.venv/bin/python scripts/record_mission_control_suite.py # the video
-~/mission-control-suite/backlog-pilot/.venv/bin/python scripts/check_captions.py <video.mp4>   # caption timing
-~/mission-control-suite/backlog-pilot/.venv/bin/python scripts/make_highlights.py             # README reel
-~/mission-control-suite/backlog-pilot/.venv/bin/python scripts/make_social_clip.py            # square social clip
-```
+[Caption timing](scripts/check_captions.py) · [Highlight reel](scripts/make_highlights.py) · [Social clip](scripts/make_social_clip.py)
 
-`media/highlights.webp` is cut from the full video (see the reel's clip times in `scripts/make_highlights.py`); `media/mission-control-suite-demo-web.mp4` is a smaller copy for embedding.
+## Data, attribution, and license
 
-## Data and branding
+The demo uses fictional people, applications, parts, contracts, tickets, and figures. The apps use Brightlayer UI colors and theme values under BSD-3-Clause. This is an independent project with no affiliation with or endorsement from Eaton.
 
-All people, apps, parts, contracts, tickets, and numbers are fictional. The apps use the
-open-source Brightlayer UI color and theme values (BSD-3-Clause). This is an independent project, not affiliated with or endorsed by Eaton.
-
-## License
-
-Released under the [MIT License](LICENSE).
+[Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md) · [MIT license](LICENSE)
